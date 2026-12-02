@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+  neo4j:
+    image: neo4j:5.26-community
+    profiles: [graph]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-local-demo-change-me}
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    volumes:
+      - neo4j_data:/data
+volumes:
+  neo4j_data:
